@@ -1,0 +1,18 @@
+{
+  "totalCount": 1,
+  "jobs": [
+    {
+      "guid": "himalayas-test-1",
+      "title": "FastAPI Backend Engineer",
+      "companyName": "Remote Labs",
+      "excerpt": "Python FastAPI backend role.",
+      "minSalary": 90000,
+      "maxSalary": 120000,
+      "currency": "USD",
+      "locationRestrictions": [{"name": "Germany"}],
+      "categories": ["Python", "Backend"],
+      "applicationLink": "https://himalayas.app/jobs/test-fastapi",
+      "pubDate": 1710000000000
+    }
+  ]
+}

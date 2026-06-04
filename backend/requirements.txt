@@ -10,3 +10,5 @@ python-jose[cryptography]==3.3.0
 bcrypt==3.2.2
 python-multipart==0.0.20
 PyPDF2==3.0.1
+aiogram==3.22.0
+APScheduler==3.10.4

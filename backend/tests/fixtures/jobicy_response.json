@@ -1,0 +1,35 @@
+{
+  "apiVersion": "2.0",
+  "jobCount": 2,
+  "success": true,
+  "jobs": [
+    {
+      "id": 1001,
+      "url": "https://jobicy.com/jobs/1001-python-backend-engineer",
+      "jobTitle": "Python Backend Engineer",
+      "companyName": "Acme Remote",
+      "jobIndustry": ["Engineering"],
+      "jobType": ["Full-Time"],
+      "jobGeo": "Anywhere",
+      "jobLevel": "Mid",
+      "jobExcerpt": "Build APIs with Python and FastAPI for a global remote team.",
+      "jobDescription": "<p>Build APIs with Python and FastAPI.</p>",
+      "pubDate": "2026-05-20T10:00:00+00:00",
+      "annualSalaryMin": 80000,
+      "annualSalaryMax": 120000,
+      "salaryCurrency": "USD"
+    },
+    {
+      "id": 1002,
+      "url": "https://jobicy.com/jobs/1002-senior-react-developer",
+      "jobTitle": "Senior React Developer",
+      "companyName": "Frontend Labs",
+      "jobIndustry": "Design &amp; Creative",
+      "jobType": "Contract",
+      "jobGeo": "Europe",
+      "jobLevel": "Senior",
+      "jobExcerpt": "Lead frontend architecture for SaaS products.",
+      "pubDate": "2026-05-19T08:30:00+00:00"
+    }
+  ]
+}

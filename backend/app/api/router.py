@@ -11,7 +11,18 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from app.api.routes import analytics, applications, auth, dashboard, jobs, profile, resumes
+from app.api.routes import (
+    alerts,
+    analytics,
+    applications,
+    auth,
+    dashboard,
+    job_preferences,
+    jobs,
+    profile,
+    resumes,
+    telegram,
+)
 
 api_router = APIRouter()
 
@@ -22,9 +33,12 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+api_router.include_router(alerts.router)
+api_router.include_router(telegram.router)
 api_router.include_router(dashboard.router)
 api_router.include_router(applications.router)
 api_router.include_router(jobs.router)
+api_router.include_router(job_preferences.router)
 api_router.include_router(resumes.router)
 api_router.include_router(analytics.router)
 api_router.include_router(profile.router)

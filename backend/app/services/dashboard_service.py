@@ -16,15 +16,16 @@ from app.schemas.dashboard import (
     DashboardData,
     DashboardStat,
     Interview,
+    PipelineCounts,
     StatTrend,
 )
 from app.services import resume_service
-from app.services.application_service import to_response
+from app.services.application_service import prepare_user_application_rows, to_response
 from app.services.resume_parser_service import skills_from_json
 
 
 def get_dashboard_data(db: Session, user_id: int) -> DashboardData:
-    rows = repo.get_user_applications(db, user_id)
+    rows = prepare_user_application_rows(db, user_id)
     apps = [to_response(row, db=db, user_id=user_id) for row in rows]
 
     total = len(apps)
@@ -81,7 +82,7 @@ def get_dashboard_data(db: Session, user_id: int) -> DashboardData:
 
     activity: list[ActivityEvent] = []
     for app in apps[:6]:
-        kind = _stage_to_activity_kind(app.stage)
+        kind = _stage_to_activity_kind(app.application_status)
         activity.append(
             ActivityEvent(
                 id=f"ev-{app.id}",
@@ -94,7 +95,7 @@ def get_dashboard_data(db: Session, user_id: int) -> DashboardData:
 
     upcoming: list[Interview] = []
     for app in apps:
-        if app.stage != "interview":
+        if app.application_status != "interview":
             continue
         upcoming.append(
             Interview(
@@ -111,12 +112,37 @@ def get_dashboard_data(db: Session, user_id: int) -> DashboardData:
 
     ai_insights = _build_ai_insights(db, user_id, apps)
 
+    high_priority = [
+        app
+        for app in apps
+        if app.application_status in {"saved", "needs_resume_update", "needs_cover_letter", "ready_to_apply"}
+        and app.priority_score is not None
+        and app.priority_score >= 70
+    ][:5]
+
+    ready_to_apply = [
+        app for app in apps if app.application_status == "ready_to_apply"
+    ][:5]
+
+    auto_saved = [app for app in apps if app.auto_saved][:5]
+
+    pipeline_counts = PipelineCounts(
+        ready_to_apply=sum(1 for a in apps if a.application_status == "ready_to_apply"),
+        applied=sum(1 for a in apps if a.application_status == "applied"),
+        interview=sum(1 for a in apps if a.application_status == "interview"),
+        offers=sum(1 for a in apps if a.application_status == "offer"),
+    )
+
     return DashboardData(
         stats=stats,
         recent_applications=recent,
         activity=activity,
         upcoming_interviews=upcoming,
         ai_insights=ai_insights,
+        high_priority_jobs=high_priority,
+        jobs_ready_to_apply=ready_to_apply,
+        auto_saved_jobs=auto_saved,
+        pipeline_counts=pipeline_counts,
     )
 
 
@@ -207,6 +233,9 @@ def _build_ai_insights(db: Session, user_id: int, apps: list) -> list[AiInsight]
 def _stage_to_activity_kind(stage: str) -> ActivityKind:
     mapping: dict[str, ActivityKind] = {
         "saved": "saved",
+        "needs_resume_update": "saved",
+        "needs_cover_letter": "saved",
+        "ready_to_apply": "saved",
         "applied": "applied",
         "interview": "interview",
         "offer": "offer",

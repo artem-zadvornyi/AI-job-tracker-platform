@@ -75,9 +75,20 @@ class AiInsight(CamelModel):
     body: str
 
 
+class PipelineCounts(CamelModel):
+    ready_to_apply: int = 0
+    applied: int = 0
+    interview: int = 0
+    offers: int = 0
+
+
 class DashboardData(CamelModel):
     stats: list[DashboardStat]
     recent_applications: list[ApplicationResponse]
     activity: list[ActivityEvent]
     upcoming_interviews: list[Interview]
     ai_insights: list[AiInsight] = Field(default_factory=list)
+    high_priority_jobs: list[ApplicationResponse] = Field(default_factory=list)
+    jobs_ready_to_apply: list[ApplicationResponse] = Field(default_factory=list)
+    auto_saved_jobs: list[ApplicationResponse] = Field(default_factory=list)
+    pipeline_counts: PipelineCounts = Field(default_factory=PipelineCounts)

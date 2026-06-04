@@ -1,0 +1,14 @@
+{
+  "postings": [
+    {
+      "id": "python-dev-test",
+      "name": "Tech Corp",
+      "title": "Python Developer",
+      "url": "python-developer-tech-corp-remote",
+      "fullyRemote": true,
+      "location": {"places": [{"city": "Remote"}]},
+      "requirements": ["Python", "FastAPI"],
+      "salary": {"from": 15000, "to": 20000, "currency": "PLN", "type": "b2b"}
+    }
+  ]
+}

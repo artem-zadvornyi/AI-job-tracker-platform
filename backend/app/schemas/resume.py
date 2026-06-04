@@ -15,7 +15,10 @@ class JobMatchResult(CamelModel):
     match_score: int = Field(ge=0, le=100)
     matched_skills: list[str] = Field(default_factory=list)
     missing_skills: list[str] = Field(default_factory=list)
+    skills_total: int = Field(default=0, ge=0)
+    skills_matched_count: int = Field(default=0, ge=0)
     recommendation: str = ""
+    score_explanation: str = ""
 
 
 class ResumeResponse(CamelModel):

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <item>
+      <title>Acme Corp: Python Backend Engineer</title>
+      <link>https://weworkremotely.com/remote-jobs/acme-python-backend</link>
+      <region>Anywhere in the World</region>
+      <category>Back-End Programming</category>
+      <description>Build Python APIs and backend services.</description>
+      <pubDate>Mon, 26 May 2026 12:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

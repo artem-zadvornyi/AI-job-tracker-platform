@@ -1,0 +1,19 @@
+{
+  "member": [
+    {
+      "id": "11111111-1111-1111-1111-111111111111",
+      "slug": "python-developer-test",
+      "title": {"en": "Python Developer"},
+      "description": {"en": "Build backend services with Python."},
+      "company": {"name": "Prague Startup"},
+      "locations": [{"name": {"en": "Prague"}}],
+      "locationPreference": ["remote", "hybrid"],
+      "skills": [{"name": "Python"}, {"name": "FastAPI"}],
+      "salary": {
+        "minimum": {"amount": "120000", "currency": "CZK"},
+        "maximum": {"amount": "160000", "currency": "CZK"},
+        "unit": "month"
+      }
+    }
+  ]
+}

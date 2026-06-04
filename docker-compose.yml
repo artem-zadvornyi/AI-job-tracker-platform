@@ -26,6 +26,10 @@ services:
       SECRET_KEY: dev-only-change-me
       ACCESS_TOKEN_EXPIRE_MINUTES: 10080
       FRONTEND_ORIGINS: http://localhost:3000,http://frontend:3000
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
+      ALERTS_ENABLED: ${ALERTS_ENABLED:-true}
+      ALERT_CHECK_INTERVAL_MINUTES: ${ALERT_CHECK_INTERVAL_MINUTES:-5}
     ports:
       - "8000:8000"
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000

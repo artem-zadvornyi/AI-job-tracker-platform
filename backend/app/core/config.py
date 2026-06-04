@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 from typing import Annotated
 
-from pydantic import BeforeValidator
+from pydantic import AliasChoices, BeforeValidator, Field
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
@@ -77,6 +77,23 @@ class Settings(BaseSettings):
         # docker compose service hostname
         "http://frontend:3000",
     ]
+
+    # Telegram job alerts
+    TELEGRAM_BOT_TOKEN: str = ""
+    TELEGRAM_BOT_USERNAME: str = ""
+    ALERTS_ENABLED: bool = True
+    ALERT_CHECK_INTERVAL_MINUTES: int = 5
+
+    # Public frontend URL for Telegram inline buttons (must be HTTPS in production).
+    # Leave empty or set to localhost in local dev — alerts still send without buttons.
+    APP_PUBLIC_URL: str = Field(
+        default="",
+        validation_alias=AliasChoices("APP_PUBLIC_URL", "NEXT_PUBLIC_SITE_URL"),
+    )
+
+    @property
+    def telegram_bot_configured(self) -> bool:
+        return bool(self.TELEGRAM_BOT_TOKEN.strip())
 
     model_config = SettingsConfigDict(
         env_file=".env",
